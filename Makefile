@@ -71,9 +71,9 @@ else
 	
 endif
 
-CC=$(CROSS_COMPILE)g++
-CPP=$(CROSS_COMPILE)g++
-OBJCC=$(CROSS_COMPILE)g++
+CC ?= $(CROSS_COMPILE)g++
+CPP ?= $(CROSS_COMPILE)g++
+OBJCC ?= $(CROSS_COMPILE)g++
 debug = -g
 optimize = -O2
 
