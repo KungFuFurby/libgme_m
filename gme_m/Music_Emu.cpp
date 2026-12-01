@@ -374,9 +374,10 @@ blargg_err_t Music_Emu::play( long out_count, sample_t* out )
 		
 		// generate remaining samples normally
 		long remain = out_count - pos;
+		bool should_fade = fade_start >= 0 && out_time > fade_start;
+
 		if ( remain )
 		{
-		  bool should_fade = fade_start >= 0 && out_time > fade_start;
 			emu_play( remain, out + pos );
 			track_ended_ |= emu_track_ended_;
 			
