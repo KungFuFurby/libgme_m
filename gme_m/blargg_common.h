@@ -145,14 +145,18 @@ public:
 
 #if INT_MAX < 0x7FFFFFFF || LONG_MAX == 0x7FFFFFFF
 	typedef long blargg_long;
+	#define BLARGG_LONG_MAX LONG_MAX
 #else
 	typedef int blargg_long;
+	#define BLARGG_LONG_MAX INT_MAX
 #endif
 
 #if UINT_MAX < 0xFFFFFFFF || ULONG_MAX == 0xFFFFFFFF
 	typedef unsigned long blargg_ulong;
+	#define BLARGG_ULONG_MAX ULONG_MAX
 #else
 	typedef unsigned blargg_ulong;
+	#define BLARGG_ULONG_MAX UINT_MAX
 #endif
 
 // BOOST::int8_t etc.
