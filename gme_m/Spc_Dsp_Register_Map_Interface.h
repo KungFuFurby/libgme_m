@@ -3,6 +3,7 @@
 //#include "Spc_Emu.h"
 #include "blargg_endian.h"
 #include "Snes_Spc.h"
+#include <cstdint>
 
 #define MAX_SRCN_ENTRIES 256
 #define MAX_VOICES 8
