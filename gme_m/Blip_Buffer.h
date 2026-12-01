@@ -9,9 +9,13 @@
 	#if INT_MAX >= 0x7FFFFFFF
 		typedef int blip_long;
 		typedef unsigned blip_ulong;
+		#define BLIP_ULONG_MAX UINT_MAX
+		#define BLIP_LONG_MAX INT_MAX
 	#else
 		typedef long blip_long;
 		typedef unsigned long blip_ulong;
+		#define BLIP_ULONG_MAX ULONG_MAX
+		#define BLIP_LONG_MAX LONG_MAX
 	#endif
 
 // Time unit at source clock rate

@@ -33,7 +33,7 @@ void Music_Emu::clear_track_vars()
 	emu_time         = 0;
 	emu_track_ended_ = true;
 	track_ended_     = true;
-	fade_start       = (blargg_long)(LONG_MAX / 2 + 1);
+	fade_start       = (blargg_long)(BLARGG_LONG_MAX / 2 + 1);
 	fade_step        = 1;
 	silence_time     = 0;
 	silence_count    = 0;
@@ -374,12 +374,14 @@ blargg_err_t Music_Emu::play( long out_count, sample_t* out )
 		
 		// generate remaining samples normally
 		long remain = out_count - pos;
+		bool should_fade = fade_start >= 0 && out_time > fade_start;
+
 		if ( remain )
 		{
 			emu_play( remain, out + pos );
 			track_ended_ |= emu_track_ended_;
 			
-			if ( !ignore_silence_ || out_time > fade_start )
+			if ( !ignore_silence_ || should_fade )
 			{
 				// check end for a new run of silence
 				long silence = count_silence( out + pos, remain );
@@ -391,8 +393,7 @@ blargg_err_t Music_Emu::play( long out_count, sample_t* out )
 			}
 		}
 		
-		if ( out_time > fade_start )
-			handle_fade( out_count, out );
+		if ( should_fade ) handle_fade( out_count, out );
 	}
 	out_time += out_count;
 	return 0;

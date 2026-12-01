@@ -71,9 +71,9 @@ else
 	
 endif
 
-CC=$(CROSS_COMPILE)g++
-CPP=$(CROSS_COMPILE)g++
-OBJCC=$(CROSS_COMPILE)g++
+CC ?= $(CROSS_COMPILE)g++
+CPP ?= $(CROSS_COMPILE)g++
+OBJCC ?= $(CROSS_COMPILE)g++
 debug = -g
 optimize = -O2
 
@@ -102,6 +102,8 @@ all: $(SOURCES) $(libname_ext_ver)
 	
 $(libname_ext_ver): $(OBJECTS) Makefile
 	$(CC) $(OBJECTS) $(LDFLAGS) -o $@
+
+objects: $(OBJECTS)
 
 # Since the Mingw32 toolchain needs to build libgme_m.dll directly, rather than
 # with the version string attached first, there is no need to link to the final
